@@ -1,0 +1,11 @@
+# Never commit a real archive to this public repository.
+/text-drops/
+/my-text-drops/
+/archive/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

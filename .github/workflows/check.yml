@@ -1,0 +1,24 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Example archive follows the protocol
+        run: bash scripts/check-archive.sh examples/text-drops
+
+      - name: Example protocol matches the template
+        run: diff templates/PROTOCOL.md examples/text-drops/PROTOCOL.md
+
+      - name: Shellcheck the scripts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          shellcheck scripts/*.sh
