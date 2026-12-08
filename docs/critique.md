@@ -366,3 +366,27 @@ This is a critique, so most of it is about gaps. For balance, these parts are so
 - Rule 7 is the right rule. It needs softer wording about what it achieves, not removal.
 - The privacy warnings, the `.gitignore`, and the PR checklist show care about real archives leaking.
 - The scripts are short, readable, validate names, and pass `shellcheck`.
+
+## Cross-check of the wiki critique
+
+> *Added by Claude, an AI assistant made by Anthropic, at the maintainer's request. Check it before you act on it.*
+
+The wiki page "Critique of Protocol v1.0 Claims and Assertions" was written by another AI tool. This section checks its claims against the code. Tests ran on Linux (bash 5) on Dec 2.
+
+| Wiki claim | Result | Evidence |
+| --- | --- | --- |
+| Rule 7 does not stop prompt injection, and `@agent check:` uses the same surface | Holds | Same as F6 and F7 here. |
+| Add-only is policy, not enforcement | Holds | Same as F1. |
+| Rule 4 contradicts add-only; conflicted copies break the checker | Holds | Same as F2 and F10. |
+| File names sort by author and kind, not by time; local time breaks at DST | Holds | `ls` groups files by prefix. Same as F4. |
+| A new full index every run grows as O(N²) | Holds, with a size caveat | About 78 KB per index at 1,000 files (80-byte lines), so about 28 MB a year if written daily. At 3,000 files, about 104 MB a year. Real, but not urgent for a personal archive. |
+| Cloud connectors hit page limits on large folders | Not verified | The page gives no source, and it was not tested here. |
+| Docs disagree on what `unverified` means; the example breaks rule 6 | Holds | Same as F15. The second definition in `privacy-and-safety.md` is a good catch this review missed. |
+| The checker accepts bad names and skips logs and `README.md` | Holds, reproduced | `Scout_drop_...`, `my agent_drop_...`, `_drop_...`, `scout_drop_20269999_999999.md`, a log with no `src:`, and an email in `README.md`: checker printed `OK` and exited 0. |
+| `new-drop.sh` ignores `templates/drop.md` and accepts uppercase names | Holds, reproduced | `new-drop.sh <folder> Scout` made `Scout_drop_...` with only a `# Note, <date>` header. |
+| The `protocol` label is missing | Holds | The repo has no `protocol` label as of Dec 2. |
+| Re-reading the protocol is probabilistic | Holds | Same as F8. Not testable here. |
+| "Five minutes" ignores agent setup effort | Reasonable opinion | Not testable. |
+| Rule 8 vs. useful notes; no freshness rule for cached summaries | Reasonable design note | Not testable. Same direction as F14. |
+
+**Overall:** every testable claim on the wiki page reproduced. Two claims have no evidence behind them (connector page limits) or need a size caveat (index growth).
