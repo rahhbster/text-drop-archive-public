@@ -8,6 +8,21 @@ You can set up an archive in about five minutes. There is nothing to install. Th
 - At least one AI agent that can read and write files in that folder, or reach it through a connector. See [connecting agents](connecting-agents.md).
 - For the helper scripts: a bash shell. macOS and Linux have one. On Windows, use WSL or Git Bash, or follow the manual steps below.
 
+## Option 0: paste one prompt into your agent
+
+The fastest way. Give your agent this prompt and access to one folder. It needs web access and permission to write files.
+
+```text
+Set up a Text Drop folder for me. Text Drop is a shared folder of plain text files that I and my AI agents use as memory.
+1. Read the rules: https://raw.githubusercontent.com/Rahhbster/text-drop-archive-public/main/templates/PROTOCOL.md
+2. Make a folder called text-drops in the folder you can access.
+3. Save the rules there as PROTOCOL.md. Then write a file ABOUTME_<your name>.md that says who you are, using this template: https://raw.githubusercontent.com/Rahhbster/text-drop-archive-public/main/templates/ABOUTME_agent.md
+4. From now on, follow the rules: only add files, never edit or delete other people's files, and give a src: line for every fact.
+5. Tell me what you made, and show me the file names.
+```
+
+The sections below are for people who prefer to do it by hand or with scripts.
+
 ## Option A: use the helper scripts
 
 1. Get this repo.

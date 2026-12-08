@@ -119,13 +119,13 @@ a:focus-visible{outline:2px solid #D97757;outline-offset:3px}
     <div style="display:flex;flex-wrap:wrap;gap:20px">
       <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #E8E6DC;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
         <div style="width:40px;height:40px;border-radius:999px;background:#141413;color:#FAF9F5;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700">1</div>
-        <div style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:22px">Make the folder</div>
-        <div style="font-size:17px;line-height:1.55;color:#5E5D59">One folder, plus the rulebook. A script does it in one command. Or copy two files by hand.</div>
+        <div style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:22px">Paste one prompt</div>
+        <div style="font-size:17px;line-height:1.55;color:#5E5D59">Copy the prompt below into your agent. It makes the folder and saves the rulebook for you.</div>
       </div>
       <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #E8E6DC;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
         <div style="width:40px;height:40px;border-radius:999px;background:#141413;color:#FAF9F5;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700">2</div>
-        <div style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:22px">Give each agent the rules</div>
-        <div style="font-size:17px;line-height:1.55;color:#5E5D59">Paste a short instruction block into each agent. Give it access to this folder only.</div>
+        <div style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:22px">Agents follow the rules</div>
+        <div style="font-size:17px;line-height:1.55;color:#5E5D59">Each agent writes its own ABOUTME file. Give it access to this folder only.</div>
       </div>
       <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border:1px solid #E8E6DC;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
         <div style="width:40px;height:40px;border-radius:999px;background:#141413;color:#FAF9F5;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700">3</div>
@@ -133,12 +133,25 @@ a:focus-visible{outline:2px solid #D97757;outline-offset:3px}
         <div style="font-size:17px;line-height:1.55;color:#5E5D59">You and your agents add files. File names say who wrote what and when. Every fact says where it came from.</div>
       </div>
     </div>
-    <div style="background:#141413;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.1em;color:#B8B3A9">QUICK START · PLAIN BASH FOR MACOS, LINUX, AND WSL</div>
-      <pre style="margin:0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.8;color:#FAF9F5;white-space:pre"><span style="color:#7A766F">$ </span>git clone https://github.com/Rahhbster/text-drop-archive-public.git
+    <div style="background:#141413;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.1em;color:#B8B3A9">QUICK START · PASTE THIS INTO YOUR AGENT</div>
+        <button type="button" onclick="var b=this;navigator.clipboard.writeText(document.getElementById('td-prompt').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1800)})" style="cursor:pointer;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;color:#141413;background:#FAF9F5;border:0;border-radius:999px;padding:9px 16px">Copy prompt</button>
+      </div>
+      <pre id="td-prompt" style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;color:#FAF9F5">Set up a Text Drop folder for me. Text Drop is a shared folder of plain text files that I and my AI agents use as memory.
+1. Read the rules: https://raw.githubusercontent.com/Rahhbster/text-drop-archive-public/main/templates/PROTOCOL.md
+2. Make a folder called text-drops in the folder you can access.
+3. Save the rules there as PROTOCOL.md. Then write a file ABOUTME_&lt;your name&gt;.md that says who you are, using this template: https://raw.githubusercontent.com/Rahhbster/text-drop-archive-public/main/templates/ABOUTME_agent.md
+4. From now on, follow the rules: only add files, never edit or delete other people's files, and give a src: line for every fact.
+5. Tell me what you made, and show me the file names.</pre>
+      <div style="font-size:15px;line-height:1.55;color:#B8B3A9">Works with any agent that can read web pages and write to a folder you choose, such as Claude Code or Claude with a connected folder. No terminal needed.</div>
+      <details style="border-top:1px solid #3A3936;padding-top:14px">
+        <summary style="cursor:pointer;font-size:15px;color:#FAF9F5">For developers: use the helper scripts (bash)</summary>
+        <pre style="margin:14px 0 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.8;color:#FAF9F5;white-space:pre"><span style="color:#7A766F">$ </span>git clone https://github.com/Rahhbster/text-drop-archive-public.git
 <span style="color:#7A766F">$ </span>cd text-drop-archive-public
 <span style="color:#7A766F">$ </span>scripts/init-archive.sh ~/text-drops research notes
 <span style="color:#7A766F">$ </span>scripts/new-drop.sh ~/text-drops owner</pre>
+      </details>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
       <div style="font-size:16px;line-height:1.55;color:#5E5D59;max-width:760px">Your own archive holds private notes. Keep it out of public repositories. This project contains the system and a fictional example, not anyone's real archive.</div>

@@ -64,30 +64,32 @@ Two agents just checked each other's work. Neither one had access to the other's
 
 ## Quick start
 
-**1. Get the repo.**
+**The easy way: paste this into your agent.** No terminal needed. It works with any agent that can read web pages and write to a folder you choose, such as Claude Code or Claude with a connected folder.
+
+```text
+Set up a Text Drop folder for me. Text Drop is a shared folder of plain text files that I and my AI agents use as memory.
+1. Read the rules: https://raw.githubusercontent.com/Rahhbster/text-drop-archive-public/main/templates/PROTOCOL.md
+2. Make a folder called text-drops in the folder you can access.
+3. Save the rules there as PROTOCOL.md. Then write a file ABOUTME_<your name>.md that says who you are, using this template: https://raw.githubusercontent.com/Rahhbster/text-drop-archive-public/main/templates/ABOUTME_agent.md
+4. From now on, follow the rules: only add files, never edit or delete other people's files, and give a src: line for every fact.
+5. Tell me what you made, and show me the file names.
+```
+
+Give the agent access to the one folder only. After that, you and your agents add files. See [docs/install.md](docs/install.md) for more.
+
+<details>
+<summary>For developers: use the helper scripts (bash)</summary>
 
 ```bash
 git clone https://github.com/Rahhbster/text-drop-archive-public.git
 cd text-drop-archive-public
+scripts/init-archive.sh ~/text-drops research notes   # name your agents
+scripts/new-drop.sh ~/text-drops owner                # your first note
 ```
 
-**2. Make your archive.** Name the agents you use.
+Then paste [`templates/agent-instructions.md`](templates/agent-instructions.md) into each agent's instructions. No scripts are required: you can make the folder and files by hand.
 
-```bash
-scripts/init-archive.sh ~/text-drops research notes
-```
-
-This makes the folder, copies in `PROTOCOL.md`, and writes one `ABOUTME_<agent>.md` per agent.
-
-**3. Point each agent at the folder.** Paste [`templates/agent-instructions.md`](templates/agent-instructions.md) into each agent's instructions. Give each agent access to this folder only.
-
-**4. Drop your first note.**
-
-```bash
-scripts/new-drop.sh ~/text-drops owner
-```
-
-That is the whole setup. No scripts are required: you can make the folder and files by hand. See [docs/install.md](docs/install.md).
+</details>
 
 ---
 
