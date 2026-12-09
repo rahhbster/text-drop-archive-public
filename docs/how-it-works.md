@@ -24,7 +24,7 @@ Three things come from this one pattern:
 
 ### 1. Add files. Never delete a file.
 
-History is the point. If every agent can delete, one bad run can erase the record. If nobody can, the worst a bad run can do is add noise.
+History is the point. If every agent can delete, one bad run can erase the record. If nobody is meant to, a bad run mostly adds noise. This is an agreement, not a lock, so keep snapshots (see [privacy and safety](privacy-and-safety.md#enforce-it-if-you-can)).
 
 If you need to remove something for privacy reasons, the owner does it by hand. Agents do not.
 

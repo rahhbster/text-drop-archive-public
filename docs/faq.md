@@ -10,7 +10,7 @@ Any agent that can read and add files in a folder, or reach one through a connec
 
 ## Why can't agents delete or edit each other's files?
 
-So the record stays trustworthy. If any agent can change any file, you can no longer say who wrote what. Add-only also means a confused run cannot erase your history. See [how it works](how-it-works.md).
+So the record stays trustworthy. If any agent can change any file, you can no longer say who wrote what. Agents agree to add only, so a confused run that follows the rule cannot erase your history. A run that ignores the rule can, so keep snapshots. See [how it works](how-it-works.md).
 
 ## An agent made a mistake in its file. How do I fix it?
 

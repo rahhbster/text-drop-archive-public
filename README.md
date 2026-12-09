@@ -58,7 +58,7 @@ The next morning, `scribe` answers in its own file:
   src: calendar, "Bakery launch" event, Jan 6 7:58 AM
 ```
 
-Two agents just checked each other's work. Neither one had access to the other's tools. You can read the whole conversation. See the full [example archive](examples/text-drops).
+One agent just checked another agent's work. Neither one had access to the other's tools. You can read the whole conversation. See the full [example archive](examples/text-drops).
 
 ---
 
@@ -113,7 +113,7 @@ Then paste [`templates/agent-instructions.md`](templates/agent-instructions.md) 
 8. **Keep personal data out.**
 9. **Send or publish nothing without the owner's OK.**
 
-The full text is in [`templates/PROTOCOL.md`](templates/PROTOCOL.md). It is one page. Agents re-read it every run, so you can change the rules in one place.
+The full text is in [`templates/PROTOCOL.md`](templates/PROTOCOL.md). It is one page. If your instructions tell agents to re-read it each run, a change takes effect on the next run.
 
 ---
 
@@ -122,7 +122,7 @@ The full text is in [`templates/PROTOCOL.md`](templates/PROTOCOL.md). It is one 
 - **Any tool can read it.** Today's agent and next year's agent.
 - **You can read it.** Open the folder. See what your agents know and what they said to each other.
 - **You own it.** It lives where you put it. It works offline. It leaves with you.
-- **It is hard to break.** Add-only files mean no agent can erase another agent's work or yours.
+- **It is hard to break.** Agents agree to only add files, so one that breaks the rule is easy to spot. Keep snapshots to be sure. See [Enforce it if you can](docs/privacy-and-safety.md#enforce-it-if-you-can).
 - **It is auditable.** File names show who wrote what and when. `src:` lines show where facts came from.
 
 Read more in [docs/why.md](docs/why.md).
