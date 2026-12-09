@@ -79,6 +79,8 @@ The agent needs two things: web access and permission to write files in one fold
 
 **Check it worked:** your `text-drops` folder should hold `PROTOCOL.md` and an `ABOUTME` file from your agent.
 
+**Where to keep the folder:** best is a local folder that Google Drive, iCloud Drive, Dropbox, OneDrive, or Box syncs. If your chat cannot reach local files, give it an online folder through a Drive or Dropbox connector instead. Tested so far with Google Drive and iCloud Drive. See [sync and connectors](docs/sync-and-connectors.md).
+
 **Chat window with no file access?** Do it by hand. Download [`PROTOCOL.md`](templates/PROTOCOL.md) and [`ABOUTME_agent.md`](templates/ABOUTME_agent.md), put them in a new folder, and paste the rules into your chat.
 
 Give the agent access to the one folder only. After that, you and your agents add files. See [docs/install.md](docs/install.md) for more.

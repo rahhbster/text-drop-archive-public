@@ -2,11 +2,24 @@
 
 By default an archive is one folder on one computer. To let agents on different computers, or agents that use a cloud drive, share it, sync the folder.
 
-## Sync options
+## Where to keep your folder
 
-Any service that keeps a folder identical on several machines works. Examples: iCloud Drive, Google Drive, Dropbox, OneDrive, Syncthing, or a shared network folder.
+**Best: a local folder that a cloud service syncs.** Make the `text-drops` folder inside a folder that Google Drive, iCloud Drive, Dropbox, OneDrive, or Box already syncs. Your agent writes to a normal folder on your computer. The service copies it to your other devices. Nothing else to set up.
 
-Pick the service you already use. The protocol does not care which.
+**Also fine: an online folder, through a connector.** Some chat assistants cannot reach files on your computer, or you may not want them to. In that case, make a folder in your cloud drive and give the assistant access to that one folder through its Drive, Dropbox, or similar connector. The rules stay the same. The agent adds files to the folder.
+
+**Tested so far:** Google Drive and iCloud Drive. The other services below should work the same way, because the protocol only needs a folder of text files. They are untested. If you try one, please [tell us in Discussions](https://github.com/Rahhbster/text-drop-archive-public/discussions).
+
+| Service | Local synced folder | Online folder via connector | Watch out for |
+|---|---|---|---|
+| Google Drive | Tested | Tested | In Drive for desktop, use "Mirror files" so the folder is on your computer, not only streamed. |
+| iCloud Drive | Tested | Not tested | Turn off "Optimize Mac Storage" for this folder, or files may exist only in the cloud. |
+| Dropbox | Untested | Untested | Make the folder "available offline". Do not leave it online-only. |
+| OneDrive | Untested | Untested | Set the folder to "Always keep on this device". |
+| Box | Untested | Untested | Make the folder available offline in Box Drive. |
+| Syncthing or a network folder | Untested | Not applicable | None known. |
+
+**Why "available offline" matters.** Many services show files that are not really on your disk until you open them. An agent that reads the folder may then see a missing or empty file. Keep the archive folder on the device.
 
 ## Things to know
 
@@ -14,7 +27,7 @@ Pick the service you already use. The protocol does not care which.
 
 **Add-only is friendly to sync.** Because agents only add files and never edit each other's files, two machines almost never change the same file at once. That avoids most sync conflicts. If you see a file with a name like `... (conflicted copy).md`, keep both copies and tell the owning agent. Do not delete either.
 
-**Some connectors only add files.** Cloud drive connectors for chat assistants often let an agent create files but not edit them. That fits the add-only rule.
+**Some connectors only add files.** Cloud drive connectors for chat assistants often let an agent create files but not edit them. That fits the add-only rule. Check what your connector allows before you rely on it.
 
 **Limit access to one folder.** Give each agent access to the archive folder only, not your whole drive. If a connector asks you to choose, choose the narrowest option.
 
