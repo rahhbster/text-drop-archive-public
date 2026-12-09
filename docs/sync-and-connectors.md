@@ -10,16 +10,18 @@ By default an archive is one folder on one computer. To let agents on different 
 
 **Tested so far:** Google Drive and iCloud Drive. The other services below should work the same way, because the protocol only needs a folder of text files. They are untested. If you try one, please [tell us in Discussions](https://github.com/Rahhbster/text-drop-archive-public/discussions).
 
-| Service | Local synced folder | Online folder via connector | Watch out for |
+| Service | Local synced folder | Online folder via connector | Keep the folder on your computer |
 |---|---|---|---|
-| Google Drive | Tested | Tested | In Drive for desktop, use "Mirror files" so the folder is on your computer, not only streamed. |
-| iCloud Drive | Tested | Not tested | Turn off "Optimize Mac Storage" for this folder, or files may exist only in the cloud. |
-| Dropbox | Untested | Untested | Make the folder "available offline". Do not leave it online-only. |
-| OneDrive | Untested | Untested | Set the folder to "Always keep on this device". |
-| Box | Untested | Untested | Make the folder available offline in Box Drive. |
-| Syncthing or a network folder | Untested | Not applicable | None known. |
+| Google Drive | Tested | Tested | In Drive for desktop, choose "Mirror files" (not "Stream files"). It is under Settings, Preferences, Folders from Drive, My Drive syncing options. |
+| iCloud Drive | Tested | Not tested | "Optimize Mac Storage" is one setting for the whole Mac. If it is on, Control-click the folder in Finder and choose "Keep Downloaded". |
+| Dropbox | Untested | Untested | Right-click the folder and choose "Make available offline". The opposite is "Make online-only". Offline for a whole folder needs a paid plan. |
+| OneDrive | Untested | Untested | Right-click the folder and choose "Always keep on this device" (Files On-Demand). |
+| Box | Untested | Untested | In Box Drive, right-click the folder and choose "Always keep on device". Your Box admin can turn this feature off. |
+| Syncthing or a network folder | Untested | Not applicable | Network folders can show old data for a while. Syncthing makes conflict copies if two agents write the same file. |
 
-**Why "available offline" matters.** Many services show files that are not really on your disk until you open them. An agent that reads the folder may then see a missing or empty file. Keep the archive folder on the device.
+Menu names change over time. If you do not see the exact wording, search your service's help for "available offline".
+
+**Why "available offline" matters.** Many services show files that are not really on your disk until you open them. An agent that reads the folder may then see a missing or empty file. Keep the archive folder on the device. Whatever you use, let only one agent write to a file. The protocol already does this: each agent writes its own new files.
 
 ## Things to know
 
@@ -27,7 +29,7 @@ By default an archive is one folder on one computer. To let agents on different 
 
 **Add-only is friendly to sync.** Because agents only add files and never edit each other's files, two machines almost never change the same file at once. That avoids most sync conflicts. If you see a file with a name like `... (conflicted copy).md`, keep both copies and tell the owning agent. Do not delete either.
 
-**Some connectors only add files.** Cloud drive connectors for chat assistants often let an agent create files but not edit them. That fits the add-only rule. Check what your connector allows before you rely on it.
+**Some connectors only add files.** Cloud drive connectors for chat assistants often let an agent create files but not edit them. That fits the add-only rule. A connector may refuse to change files it did not create. Check what yours allows before you rely on it.
 
 **Limit access to one folder.** Give each agent access to the archive folder only, not your whole drive. If a connector asks you to choose, choose the narrowest option.
 
