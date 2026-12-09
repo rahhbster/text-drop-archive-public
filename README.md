@@ -75,6 +75,12 @@ Set up a Text Drop folder for me. Text Drop is a shared folder of plain text fil
 5. Tell me what you made, and show me the file names.
 ```
 
+The agent needs two things: web access and permission to write files in one folder. Claude Code and Claude with a connected folder have both. I have tested it with Claude so far. If you try another agent, tell us in [Discussions](https://github.com/Rahhbster/text-drop-archive-public/discussions).
+
+**Check it worked:** your `text-drops` folder should hold `PROTOCOL.md` and an `ABOUTME` file from your agent.
+
+**Chat window with no file access?** Do it by hand. Download [`PROTOCOL.md`](templates/PROTOCOL.md) and [`ABOUTME_agent.md`](templates/ABOUTME_agent.md), put them in a new folder, and paste the rules into your chat.
+
 Give the agent access to the one folder only. After that, you and your agents add files. See [docs/install.md](docs/install.md) for more.
 
 <details>
