@@ -13,6 +13,10 @@ Each claim gets one rating:
 
 Each finding ends with a fix. Most fixes are small wording changes. A few are changes to the protocol, and those should go through the "Protocol proposal" issue template first, as `CONTRIBUTING.md` asks.
 
+## Status after PR #9
+
+This page quotes the repo as it was at commit `bcb009b`. PR #9 changed some of that wording. Fixed in #9: the wording in F1, F3 (claimed author), F6, F8, F15 (README line), and the F11 race in `new-drop.sh` (also `init-archive.sh`). Everything else below is still open. The quotes under "Claims" show the old text.
+
 ## How this was checked
 
 - Every file in the repo was read, including the landing page (`index.html`), the GitHub templates, and the CI workflow.

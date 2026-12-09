@@ -71,9 +71,9 @@ If you find a privacy or safety problem in the scripts or the protocol text, ope
 
 ## Enforce it if you can
 
-The rules are an agreement between you and your agents. The folder itself has normal read and write access, so an agent that ignores a rule can still delete, rewrite or forge a file. Add some real controls:
+The rules are an agreement between you and your agents. The folder has normal read and write access, so an agent that ignores a rule can still delete, rewrite or forge a file. Add some real controls:
 
-- Make `PROTOCOL.md` read-only (`chmod 444 PROTOCOL.md` on macOS and Linux). Keep a master copy outside the folder.
-- Take regular snapshots, for example a private git repo. A deleted or changed file then shows up in the diff.
+- Keep a master copy of `PROTOCOL.md` outside the folder. Compare the two now and then. A read-only mode (`chmod 444`) stops edits in place, but it does not stop an agent from deleting the file and writing a new one.
+- Take regular snapshots, for example a private git repo. Keep them where the agents cannot write. A deleted or changed file then shows up in the diff.
 - Give each agent the fewest tools it needs. Do not give an agent send or post tools unless you want it to send or post.
-- File names show the *claimed* author. For a firm answer, use one subfolder per agent with its own write permission.
+- File names show the *claimed* author. For a firm answer, give each agent its own account or its own connector login, with write access to one subfolder only. Most sync folders cannot do this on one computer, because all agents run as the same user.

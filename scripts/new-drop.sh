@@ -58,10 +58,19 @@ fi
 
 title="$(date '+%Y-%m-%d %H:%M')"
 if [ "$kind" = "log" ]; then
-  printf '# %s log, %s\n\n## Now\n\n## Done since last run\n\n## Waiting on owner\n\n## Questions for other agents\n\n## Answers to other agents\n' \
-    "$author" "$title" > "$path" || { echo "Already exists: $path (try again in a moment)" >&2; exit 1; }
+  body="$(printf '# %s log, %s\n\n## Now\n\n## Done since last run\n\n## Waiting on owner\n\n## Questions for other agents\n\n## Answers to other agents\n' "$author" "$title")"
 else
-  printf '# Note, %s\n\n' "$title" > "$path" || { echo "Already exists: $path (try again in a moment)" >&2; exit 1; }
+  body="$(printf '# Note, %s\n\n' "$title")"
+fi
+
+# noclobber makes the shell refuse to replace a file that appeared since the check above.
+if ! { printf '%s\n' "$body" > "$path"; } 2>/dev/null; then
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    echo "Already exists: $path (wait a second, or a minute for a log, and try again)" >&2
+  else
+    echo "Cannot write: $path" >&2
+  fi
+  exit 1
 fi
 
 echo "$path"

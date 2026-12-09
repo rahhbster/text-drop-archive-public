@@ -7,6 +7,7 @@
 # ABOUTME_<agent>.md for each agent name you give. Never overwrites a file.
 
 set -euo pipefail
+set -o noclobber
 
 if [ "$#" -lt 1 ]; then
   echo "Usage: $0 <folder> [agent-name ...]" >&2
@@ -24,8 +25,11 @@ mkdir -p "$folder"
 if [ -e "$folder/PROTOCOL.md" ]; then
   echo "kept    $folder/PROTOCOL.md (already exists)"
 else
-  cp "$templates/PROTOCOL.md" "$folder/PROTOCOL.md"
-  echo "created $folder/PROTOCOL.md"
+  if { cat "$templates/PROTOCOL.md" > "$folder/PROTOCOL.md"; } 2>/dev/null; then
+    echo "created $folder/PROTOCOL.md"
+  else
+    echo "kept    $folder/PROTOCOL.md (already exists)"
+  fi
 fi
 
 for agent in "$@"; do
@@ -39,8 +43,12 @@ for agent in "$@"; do
   if [ -e "$target" ]; then
     echo "kept    $target (already exists)"
   else
-    sed "s/<agent>/${agent}/g" "$templates/ABOUTME_agent.md" > "$target"
-    echo "created $target"
+    content="$(sed "s/<agent>/${agent}/g" "$templates/ABOUTME_agent.md")"
+    if { printf '%s\n' "$content" > "$target"; } 2>/dev/null; then
+      echo "created $target"
+    else
+      echo "kept    $target (already exists)"
+    fi
   fi
 done
 

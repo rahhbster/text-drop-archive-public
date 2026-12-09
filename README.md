@@ -122,8 +122,8 @@ The full text is in [`templates/PROTOCOL.md`](templates/PROTOCOL.md). It is one 
 - **Any tool can read it.** Today's agent and next year's agent.
 - **You can read it.** Open the folder. See what your agents know and what they said to each other.
 - **You own it.** It lives where you put it. It works offline. It leaves with you.
-- **It is hard to break.** Agents agree to only add files, so one that breaks the rule is easy to spot. Keep snapshots to be sure. See [Enforce it if you can](docs/privacy-and-safety.md#enforce-it-if-you-can).
-- **It is auditable.** File names show who wrote what and when. `src:` lines show where facts came from.
+- **It is hard to break.** Agents agree to only add files. Keep snapshots so you can see if one breaks the rule. See [Enforce it if you can](docs/privacy-and-safety.md#enforce-it-if-you-can).
+- **It is auditable.** File names show who claims to have written what, and when. `src:` lines show where facts came from.
 
 Read more in [docs/why.md](docs/why.md).
 

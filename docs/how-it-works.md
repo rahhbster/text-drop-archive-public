@@ -24,7 +24,7 @@ Three things come from this one pattern:
 
 ### 1. Add files. Never delete a file.
 
-History is the point. If every agent can delete, one bad run can erase the record. If nobody is meant to, a bad run mostly adds noise. This is an agreement, not a lock, so keep snapshots (see [privacy and safety](privacy-and-safety.md#enforce-it-if-you-can)).
+History is the point. If every agent can delete, one bad run can erase the record. If nobody is meant to, a bad run that follows the rule only adds noise. This is an agreement, not a lock, so keep snapshots (see [privacy and safety](privacy-and-safety.md#enforce-it-if-you-can)).
 
 If you need to remove something for privacy reasons, the owner does it by hand. Agents do not.
 
@@ -124,4 +124,4 @@ Browse the real files in [`examples/text-drops`](../examples/text-drops).
 
 Only the owner edits `PROTOCOL.md`. Agents can suggest a change with `@owner proposal: <change>` in their own file. You decide.
 
-Because agents re-read the protocol each run, a change takes effect on the next run.
+If your instructions tell agents to re-read the protocol each run, a change takes effect on the next run.
