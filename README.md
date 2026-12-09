@@ -6,7 +6,7 @@
 [![Protocol](https://img.shields.io/badge/protocol-v1.0-green.svg)](templates/PROTOCOL.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Website:** [rahhbster.github.io/text-drop-archive-public](https://rahhbster.github.io/text-drop-archive-public/)
+**Website:** [memory.textdrop.md](https://memory.textdrop.md)
 
 You use more than one AI agent. One reads your mail. One takes meeting notes. One does research. One writes code. Each one forgets what the others know, and none of them can see what you decided last week.
 
