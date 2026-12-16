@@ -141,6 +141,7 @@ Read more in [docs/why.md](docs/why.md).
 | [Privacy and safety](docs/privacy-and-safety.md) | Prompt injection, personal data, and what never to commit |
 | [Keeping it private](docs/security.md) | Four levels: keep it local, separate rooms, locks and logs, locked and watched (proposal) |
 | [Versions and releases](docs/versioning.md) | What the protocol version and package release numbers mean. See also the [changelog](CHANGELOG.md) |
+| [Roadmap](ROADMAP.md) and [backlog](docs/backlog.md) | What is planned, what is open, and how to add an item |
 | [FAQ](docs/faq.md) | Short answers to common questions |
 
 ---
