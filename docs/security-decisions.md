@@ -1,14 +1,14 @@
 # Security design: decisions and cuts
 
-Five design teams proposed controls. Three review teams then attacked them: one for bypasses, one for real-world usability, one for owner control and encryption. This page records what survived and why. It is the decision log for the issues labelled `security`.
+Five AI design teams proposed controls. Three AI review teams then attacked them: one for bypasses, one for real-world usability, one for owner control and encryption. This page records what survived and why. It is the decision log for the issues labelled `security`.
 
 ## The finding that decided the shape
 
-The complaint was "my sensitive files must not go to the cloud". One thing answers it: where the folder lives. Most proposed controls (grant files, audit chains, key setup) answer a different question: which agent may read what. They add about eight file types and three rules to a project that is valuable because it is simple. So the page leads with location (Level 0) and rooms (Level 1), and moves the rest to Levels 2 and 3.
+The complaint was "my sensitive files must not go to the cloud". One thing answers it: where the folder lives. Most proposed controls (grant files, audit chains, key setup) answer a different question: which agent may read what. They add many new file types and rules to a project that is valuable because it is simple. So the page leads with location (Level 0) and rooms (Level 1), and moves the rest to Levels 2 and 3.
 
 ## Kept
 
-- Folder outside every synced place; a missing sync marker means "stays here".
+- Folder outside every synced place. A missing `ACCESS` means the room is closed to agents.
 - One folder per room, one connector per room. This is the real control.
 - One owner-edited `ACCESS` file per room, with a `version`, default deny, fail closed.
 - Owner approval in chat, shown as untrusted text, with the requester marked self-declared.
@@ -48,4 +48,4 @@ Operating system permissions and accounts, encrypted volumes and `age`, snapshot
 
 ## Open work
 
-Tracked in issues labelled `security`: the `audit.sh` helper, a setup check for recovery keys, a hostile-`ACCESS` test in `check-archive.sh`, a protocol proposal for the `ACCESS` file and the access-request note, and a worked Level 1 example.
+Tracked in issues #15 (epic), #16 (ACCESS proposal), #17 (`audit.sh`), #18 (hostile-`ACCESS` check) and #19 (Level 0 docs): the `audit.sh` helper (does not exist yet), a setup check for recovery keys, a hostile-`ACCESS` test in `check-archive.sh`, a protocol proposal for the `ACCESS` file and the access-request note, and a worked Level 1 example.
