@@ -49,7 +49,7 @@ Each story says who wants what, which level of [security.md](security.md) answer
 
 **S11. The cloud must not see plaintext.** *I must use a cloud folder for a chat assistant.* Encrypt files at rest with several keys (mine, recovery, a trusted agent). The chat assistant adds plain notes to an `inbox/`, and a script on my machine encrypts them. The assistant still reads what it opens.
 
-**S12. Another app on my machine.** *An unrelated app should not read the money room.* Folder permissions for my account only, or a separate account for the trusted agent.
+**S12. Another account on my machine.** *Another person's account on this computer should not read the money room.* Folder permissions for my account only, or a separate account for the trusted agent, with my own access kept. Left over: an app that runs as me can still read it.
 
 **S13. The weekly check.** *I want to notice changes.* `audit.sh` compares hashes to my last snapshot, and lists unknown authors, missing files and files in a room whose author is not on `ACCESS`.
 

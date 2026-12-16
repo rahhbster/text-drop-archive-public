@@ -4,6 +4,8 @@ By default an archive is one folder on one computer. To let agents on different 
 
 ## Where to keep your folder
 
+*Do not want your files in a cloud drive? A folder that nothing syncs is a valid choice. See [keeping it private](security.md).*
+
 **Best: a local folder that a cloud service syncs.** Make the `text-drops` folder inside a folder that Google Drive, iCloud Drive, Dropbox, OneDrive, or Box already syncs. Your agent writes to a normal folder on your computer. The service copies it to your other devices. Nothing else to set up.
 
 **Also fine: an online folder, through a connector.** Some chat assistants cannot reach files on your computer, or you may not want them to. In that case, make a folder in your cloud drive and give the assistant access to that one folder through its Drive, Dropbox, or similar connector. The rules stay the same. The agent adds files to the folder.
