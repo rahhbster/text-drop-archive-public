@@ -79,7 +79,7 @@ The agent needs two things: web access and permission to write files in one fold
 
 **Check it worked:** your `text-drops` folder should hold `PROTOCOL.md` and an `ABOUTME` file from your agent.
 
-**Where to keep the folder:** best is a local folder that Google Drive, iCloud Drive, Dropbox, OneDrive, or Box syncs. If your chat cannot reach local files, give it an online folder through a Drive or Dropbox connector instead. Tested so far with Google Drive and iCloud Drive. See [sync and connectors](docs/sync-and-connectors.md).
+**Where to keep the folder:** best is a local folder that Google Drive, iCloud Drive, Dropbox, OneDrive, or Box syncs. If your chat cannot reach local files, give it an online folder through a Drive or Dropbox connector instead. Tested so far with Google Drive and iCloud Drive. See [sync and connectors](docs/sync-and-connectors.md). If you do not want your files in the cloud, see [keeping it private](docs/security.md).
 
 **Chat window with no file access?** Do it by hand. Download [`PROTOCOL.md`](templates/PROTOCOL.md) and [`ABOUTME_agent.md`](templates/ABOUTME_agent.md), put them in a new folder, and paste the rules into your chat.
 
@@ -139,6 +139,7 @@ Read more in [docs/why.md](docs/why.md).
 | [Sync and connectors](docs/sync-and-connectors.md) | Share one archive across computers and cloud drives |
 | [Patterns](docs/patterns.md) | Daily brief, decision queue, index file, and more |
 | [Privacy and safety](docs/privacy-and-safety.md) | Prompt injection, personal data, and what never to commit |
+| [Keeping it private](docs/security.md) | Four levels: keep it local, separate rooms, locks and logs, locked and watched (proposal) |
 | [FAQ](docs/faq.md) | Short answers to common questions |
 
 ---
