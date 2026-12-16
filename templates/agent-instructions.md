@@ -27,5 +27,5 @@ When you write:
 
 ## Notes
 
-- Keep the snippet short. The protocol file holds the details, and agents re-read it every run, so you can change the rules in one place.
+- Keep the snippet short. The protocol file holds the details, and agents that re-read it each run follow a change in one place.
 - If your agent cannot read local folders, give it the folder through a cloud drive connector. See [docs/sync-and-connectors.md](../docs/sync-and-connectors.md).

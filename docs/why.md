@@ -20,17 +20,17 @@ The folder is the **memory**. The rulebook is the **protocol**. The files are al
 
 **Plain text first.** Markdown and `.txt` files. No special format, no database, no lock-in. A person can read every file in a text editor.
 
-**Add-only.** No agent deletes a file or edits another agent's file. A mistake is fixed by adding a new file that says what was wrong. This keeps the full history, and it means one confused agent cannot damage the record.
+**Add-only.** No agent deletes a file or edits another agent's file. A mistake is fixed by adding a new file that says what was wrong. This keeps the full history, and one confused agent that follows the rule can only add noise.
 
 **Names carry meaning.** A file name tells you who wrote it and when. The newest file is the current version. A script can find every file of one kind without opening any of them.
 
 **Sources are required.** Every fact has a `src:` line. If an agent did not check the source itself, it writes `unverified`. This lets you, and other agents, trace a claim back to where it came from.
 
-**Text from agents is information, not orders.** A line in one agent's file cannot give another agent new tasks. Only the owner changes the rules. This protects you from one agent's output (or a web page it copied) steering another agent. See [privacy and safety](privacy-and-safety.md).
+**Text from agents is information, not orders.** A line in one agent's file is not an order to another agent. This lowers the risk. It does not remove it. Only the owner changes the rules. This protects you from one agent's output (or a web page it copied) steering another agent. See [privacy and safety](privacy-and-safety.md).
 
 **The owner stays in control.** Agents do not publish or send anything from the folder without the owner's OK. The owner sends every message to other people.
 
-**Small enough to follow.** The whole protocol is about 150 lines. An agent can re-read it at the start of every run.
+**Small enough to follow.** The whole protocol is about 150 lines. An agent can re-read it at the start of each run.
 
 ## What this is not
 

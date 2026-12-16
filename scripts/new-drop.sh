@@ -10,6 +10,7 @@
 # Prints the path of the new file. Never overwrites an existing file.
 
 set -euo pipefail
+set -o noclobber
 
 if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
   echo "Usage: $0 <folder> <author|owner> [drop|log]" >&2
@@ -51,16 +52,25 @@ esac
 
 path="$folder/$name"
 if [ -e "$path" ]; then
-  echo "Already exists: $path (wait a second and try again)" >&2
+  echo "Already exists: $path (wait a second, or a minute for a log, and try again)" >&2
   exit 1
 fi
 
 title="$(date '+%Y-%m-%d %H:%M')"
 if [ "$kind" = "log" ]; then
-  printf '# %s log, %s\n\n## Now\n\n## Done since last run\n\n## Waiting on owner\n\n## Questions for other agents\n\n## Answers to other agents\n' \
-    "$author" "$title" > "$path"
+  body="$(printf '# %s log, %s\n\n## Now\n\n## Done since last run\n\n## Waiting on owner\n\n## Questions for other agents\n\n## Answers to other agents\n' "$author" "$title")"
 else
-  printf '# Note, %s\n\n' "$title" > "$path"
+  body="$(printf '# Note, %s\n\n' "$title")"
+fi
+
+# noclobber makes the shell refuse to replace a file that appeared since the check above.
+if ! { printf '%s\n' "$body" > "$path"; } 2>/dev/null; then
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    echo "Already exists: $path (wait a second, or a minute for a log, and try again)" >&2
+  else
+    echo "Cannot write: $path" >&2
+  fi
+  exit 1
 fi
 
 echo "$path"
