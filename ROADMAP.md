@@ -1,8 +1,8 @@
 # Roadmap
 
-This is the plan in plain words. The GitHub issues are the source of truth. This file is a snapshot (last updated 2026-12-16). See [docs/backlog.md](docs/backlog.md) for the full list.
+This is the plan in plain words. The GitHub issues are the source of truth. This file is a snapshot (last updated 2026-12-17). See [docs/backlog.md](docs/backlog.md) for the full list.
 
-## Now: Protocol 1.0, package 1.1.0
+## Now: Protocol 1.0 (docs and scripts only)
 
 - Docs that tell the truth about what the rules do and do not stop (#3, #5).
 - Script fixes (#4).
@@ -16,8 +16,8 @@ This is the plan in plain words. The GitHub issues are the source of truth. This
 | Rule 1 says "plain text files" | #8 |
 | Rule 7 vs `@agent` messages; who may write `PROTOCOL.md` | #1 |
 | Rule 4 vs add-only; time order; index size | #2 |
-| `Protocol:` line in logs; release process | #24 |
-| File versioning and an archive folder | #23 |
+| `Protocol: text-drop 1.1` line in `PROTOCOL.md` and logs; one number; release check (#24) | #24 |
+| File versioning: new file with `supersedes:`; only `ABOUTME` changes, old copy archived first | #23 |
 | "New files" list (`## Read` in each log) | not filed yet |
 | `ACCESS` file and the access-request note | #16 |
 | Subfolders for large archives | #11 |
@@ -33,10 +33,10 @@ This is the plan in plain words. The GitHub issues are the source of truth. This
 
 ## Optional add-ons (not part of the base protocol)
 
-Each add-on is optional and runs on the owner's side. A chat-only user loses nothing by skipping it. Tracked in #22.
+Each add-on is optional and runs on the owner's side. A chat-only user loses nothing by skipping it. Tracked in #22. They need no protocol number.
 
-- Git as your history (#20).
-- A rebuildable SQLite index (#21).
+- Git as your history (#20): a repo kept outside the room, `history-check.sh`, `restore.sh`. A promise, not a lock.
+- A rebuildable index (#21): a flat `INDEX.tsv` first, SQLite optional.
 - Level 3 guide: separate accounts, off-machine log head, signed approvals.
 
 ## Rules for this roadmap

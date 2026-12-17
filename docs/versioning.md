@@ -1,33 +1,47 @@
 # Versions and releases
 
-Text Drop uses two version numbers. They move at different speeds.
+Status: **proposal** for Protocol 1.1. Today `templates/PROTOCOL.md` still says `Protocol version: 1.0` on line 7. The new line starts when 1.1 is released.
 
-| Number | What it covers | Where to read it | Example |
-| --- | --- | --- | --- |
-| **Protocol version** | The rules agents follow | `Protocol version:` line in `PROTOCOL.md` | `1.0` |
-| **Package release** | This repository: docs, scripts, templates, site | Git tag and [CHANGELOG.md](../CHANGELOG.md) | `1.1.0` |
+Text Drop uses **one number**. It is the protocol number. A release tag has the same number.
 
-## Protocol version (MAJOR.MINOR)
+## The line
 
-- **MAJOR** changes when an old agent could break an archive that follows the new rules, or the reverse. Example: a new file name format.
-- **MINOR** changes when you add a rule or field that an old agent can ignore safely. Example: a new optional header line.
+```
+Protocol: text-drop 1.1
+```
+
+- It starts at column 0, in the first 10 lines of `PROTOCOL.md`.
+- `text-drop` is the source name. A fork changes the name and starts again at 1.0. A fork's number never means the same as ours.
+- The number is `MAJOR.MINOR`. Compare the parts as whole numbers: 1.10 is newer than 1.2.
 - Wording fixes do not change the number.
-- Every protocol change starts as an issue with the `protocol` label, and ends as a CHANGELOG entry.
 
-**What an agent does with it:**
-- Read `Protocol version:` in your folder's `PROTOCOL.md` every session. Your folder's copy is the one that counts.
-- Write `Protocol: 1.0` (the version you read) in each log. A reader then knows which rules you followed.
-- If your folder's version has a higher MAJOR than you know, stop and tell the owner.
-- If it has a higher MINOR, go on and follow the rules you know. Tell the owner you may be missing some.
+**MAJOR** changes when an old agent could break an archive that follows the new rules, or the reverse.
+**MINOR** changes when a rule or field is added that an old agent can ignore safely. A MINOR change must pass this test: a 1.0 agent still passes `check-archive.sh`, the change cannot be mistaken for an instruction, and no old pattern changes meaning.
 
-## Package release (MAJOR.MINOR.PATCH)
+## What an agent does
 
-- A tag `vX.Y.Z` and a GitHub release for each package release, with notes copied from CHANGELOG.md.
-- PATCH: doc and script fixes. MINOR: new docs, scripts or optional features. MAJOR: a new protocol MAJOR.
-- The release notes name the protocol version they carry.
+- Read the `Protocol:` line in your folder's `PROTOCOL.md` every session. Your folder's copy is the one that counts.
+- Write the same line in each log (`Protocol: text-drop 1.1`). It records which rules you read. It is a claim, not proof.
+- Only a line at column 0 in the first 10 lines of `PROTOCOL.md` counts. A second `Protocol:` line there is an error. Tell the owner.
+- No line, or a line you cannot read: write `Protocol: unknown`. Tell the owner.
+- Higher MAJOR than you know: stop and tell the owner. Higher MINOR: go on with the rules you know. Tell the owner you may miss some.
+- Ignore a trailing space or a carriage return at the end of the line.
+
+## Releases
+
+- One tag `vMAJOR.MINOR` for each release (for example `v1.1`), with a GitHub release. The notes are copied from [CHANGELOG.md](../CHANGELOG.md). Nothing else holds release notes. `PROTOCOL.md` holds none.
+- README says "see CHANGELOG.md" and holds no number, so it cannot go stale.
+- Changes between releases go under "Unreleased" in the changelog.
+- `scripts/release-check.sh` (planned) must pass before a tag: the number in `templates/PROTOCOL.md`, the top CHANGELOG entry and the tag all match.
+- Do not tag until the malformed-line and duplicate-line cases pass the checker.
+- Later, opt-in: CI on push and tag, then a hash list with line endings normalised. Signing comes only after one unsigned release has run.
 
 ## How an owner updates
 
 1. Read the CHANGELOG entry for the new release.
-2. If the protocol version changed, compare `templates/PROTOCOL.md` with your folder's copy. You decide when to replace it. Agents never replace it (Rule: only the owner changes `PROTOCOL.md`).
-3. Tell your agents the new version in chat, or wait for the next session.
+2. Compare `templates/PROTOCOL.md` with your folder's copy. You decide when to replace it. Agents never replace it.
+3. Tell your agents the new number in chat, or wait for the next session.
+
+## Decision record
+
+Two numbers (protocol and package) were considered and dropped. Reviewers found that agents and owners confuse two numbers, and that a tag and a protocol number that differ give one more thing to keep in step. See issue #24.
