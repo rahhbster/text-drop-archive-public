@@ -32,7 +32,7 @@ Protocol: text-drop 1.1
 - One tag `vMAJOR.MINOR` for each release (for example `v1.1`), with a GitHub release. The notes are copied from [CHANGELOG.md](../CHANGELOG.md). Nothing else holds release notes. `PROTOCOL.md` holds none.
 - README says "see CHANGELOG.md" and holds no number, so it cannot go stale.
 - Changes between releases go under "Unreleased" in the changelog.
-- `scripts/release-check.sh` (planned) must pass before a tag: the number in `templates/PROTOCOL.md`, the top CHANGELOG entry and the tag all match.
+- `scripts/release-check.sh vMAJOR.MINOR` must pass before a tag: the number in `templates/PROTOCOL.md`, the newest numbered CHANGELOG entry and the tag all match.
 - Do not tag until the malformed-line and duplicate-line cases pass the checker.
 - Later, opt-in: CI on push and tag, then a hash list with line endings normalised. Signing comes only after one unsigned release has run.
 

@@ -38,6 +38,10 @@ if ! diff -q "$root/templates/PROTOCOL.md" "$root/examples/text-drops/PROTOCOL.m
 fi
 
 if [ "$#" -ge 1 ]; then
+  case "$1" in
+    v[0-9]*.[0-9]*) ;;
+    *) echo "FAIL   tag $1 must look like vMAJOR.MINOR"; fail=1 ;;
+  esac
   tag="${1#v}"
   if [ "$tag" != "$proto" ]; then
     echo "FAIL   tag $1 does not match protocol $proto"
