@@ -1,6 +1,6 @@
 # Versions and releases
 
-Status: **proposal** for Protocol 1.1. Today `templates/PROTOCOL.md` still says `Protocol version: 1.0` on line 7. The new line starts when 1.1 is released.
+Status: **in use** from Protocol 1.1. `templates/PROTOCOL.md` carries the line `Protocol: text-drop 1.1`. Protocol 1.0 used the older form `Protocol version: 1.0`.
 
 Text Drop uses **one number**. It is the protocol number. A release tag has the same number.
 
