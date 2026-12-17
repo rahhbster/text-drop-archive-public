@@ -33,6 +33,8 @@ Protocol: text-drop 1.1
 - README says "see CHANGELOG.md" and holds no number, so it cannot go stale.
 - Changes between releases go under "Unreleased" in the changelog.
 - `scripts/release-check.sh vMAJOR.MINOR` must pass before a tag: the number in `templates/PROTOCOL.md`, the newest numbered CHANGELOG entry and the tag all match.
+- Before every tag, check for private data: `PRIVACY_DENYLIST=/path/outside/repo/denylist.txt scripts/release-check.sh vMAJOR.MINOR`. `release-check.sh` runs `scripts/privacy-check.sh` with your list and fails without it. The list holds names, file names and places from your own setup, one pattern per line. Keep it outside this repository, because a public list would show the very names it protects. Everything in this repository is an example: names, places and files are made up.
+- CI runs `scripts/privacy-check.sh` on every change with the general patterns only (emails, phone numbers, home folders, tokens, drive ids, IP addresses).
 - Do not tag until the malformed-line and duplicate-line cases pass the checker.
 - Later, opt-in: CI on push and tag, then a hash list with line endings normalised. Signing comes only after one unsigned release has run.
 

@@ -3,6 +3,9 @@
 /my-text-drops/
 /archive/
 
+# A private denylist for scripts/privacy-check.sh lives outside this repo.
+*denylist*
+
 # OS and editor files
 .DS_Store
 Thumbs.db

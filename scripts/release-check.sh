@@ -10,6 +10,8 @@
 #      has the same number.
 #   3. examples/text-drops/PROTOCOL.md is the same as the template.
 #   4. If a tag is given (for example v1.1), it has the same number.
+#   5. If a tag is given, scripts/privacy-check.sh passes with the private
+#      denylist named in PRIVACY_DENYLIST (kept outside this repository).
 #
 # Exits 1 if any check fails.
 
@@ -45,6 +47,15 @@ if [ "$#" -ge 1 ]; then
   tag="${1#v}"
   if [ "$tag" != "$proto" ]; then
     echo "FAIL   tag $1 does not match protocol $proto"
+    fail=1
+  fi
+fi
+
+if [ "$#" -ge 1 ]; then
+  if [ -z "${PRIVACY_DENYLIST:-}" ]; then
+    echo "FAIL   set PRIVACY_DENYLIST to your private denylist before a release (see docs/versioning.md)"
+    fail=1
+  elif ! bash "$root/scripts/privacy-check.sh" "$PRIVACY_DENYLIST"; then
     fail=1
   fi
 fi

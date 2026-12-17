@@ -17,6 +17,9 @@ jobs:
       - name: Example protocol matches the template
         run: diff templates/PROTOCOL.md examples/text-drops/PROTOCOL.md
 
+      - name: No private data (general patterns)
+        run: bash scripts/privacy-check.sh
+
       - name: Version numbers agree
         run: bash scripts/release-check.sh
 

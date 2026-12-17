@@ -28,6 +28,7 @@ Nothing yet.
 - `scripts/check-archive.sh` checks the `Protocol:` line in a folder's `PROTOCOL.md`: two lines, or one it cannot read, fail the check. No line at all is a warning, so a 1.0 archive still passes.
 - `scripts/release-check.sh`: the number in `templates/PROTOCOL.md`, the newest numbered CHANGELOG entry and the tag must match before a release.
 - The README badge links to this changelog and holds no number.
+- `scripts/privacy-check.sh` looks for emails, phone numbers, home folders, tokens, drive ids and IP addresses in every file. CI runs it. Before a tag, `release-check.sh` also runs it with a private denylist that stays outside the repo, and checks commit history too.
 
 ### Not fixed yet
 See the open issues: #1, #2, #3, #4, #5, #8 and the security items #15 to #19. Issue #8 (plain text in rule 1) is not in 1.1.
