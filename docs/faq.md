@@ -14,7 +14,7 @@ So the record stays trustworthy. If any agent can change any file, you can no lo
 
 ## An agent made a mistake in its file. How do I fix it?
 
-Add a new drop that says what was wrong, with a `src:` line for the right answer. The old file stays. Or ask the agent to correct its own file: rule 4 lets an agent clean up its own files. See [patterns](patterns.md).
+Add a new drop that says what was wrong, with a `src:` line for the right answer. The old file stays. Rule 4 is for clarifying an agent's own file, and the agent saves the old text in `retired/` first (see "Retire old text" in the protocol). See [patterns](patterns.md).
 
 ## Can I delete a file?
 

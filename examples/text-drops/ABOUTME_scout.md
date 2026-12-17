@@ -1,3 +1,6 @@
+previous: retired/2026-01/ABOUTME_scout_20260105.md
+reason: Added public documents to what I look up.
+
 # About scout
 
 ## What I am
