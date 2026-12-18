@@ -1,6 +1,6 @@
 # Versions and releases
 
-Status: **proposal** for Protocol 1.1. Today `templates/PROTOCOL.md` still says `Protocol version: 1.0` on line 7. The new line starts when 1.1 is released.
+Status: **in use** from Protocol 1.1. `templates/PROTOCOL.md` carries the line `Protocol: text-drop 1.1`. Protocol 1.0 used the older form `Protocol version: 1.0`.
 
 Text Drop uses **one number**. It is the protocol number. A release tag has the same number.
 
@@ -32,7 +32,9 @@ Protocol: text-drop 1.1
 - One tag `vMAJOR.MINOR` for each release (for example `v1.1`), with a GitHub release. The notes are copied from [CHANGELOG.md](../CHANGELOG.md). Nothing else holds release notes. `PROTOCOL.md` holds none.
 - README says "see CHANGELOG.md" and holds no number, so it cannot go stale.
 - Changes between releases go under "Unreleased" in the changelog.
-- `scripts/release-check.sh` (planned) must pass before a tag: the number in `templates/PROTOCOL.md`, the top CHANGELOG entry and the tag all match.
+- `scripts/release-check.sh vMAJOR.MINOR` must pass before a tag: the number in `templates/PROTOCOL.md`, the newest numbered CHANGELOG entry and the tag all match.
+- Before every tag, check for private data: `PRIVACY_DENYLIST=/path/outside/repo/denylist.txt scripts/release-check.sh vMAJOR.MINOR`. `release-check.sh` runs `scripts/privacy-check.sh` with your list and fails without it. The list holds names, file names and places from your own setup, one pattern per line. Keep it outside this repository, because a public list would show the very names it protects. Everything in this repository is an example: names, places and files are made up.
+- CI runs `scripts/privacy-check.sh` on every change with the general patterns only (emails, phone numbers, home folders, tokens, drive ids, IP addresses).
 - Do not tag until the malformed-line and duplicate-line cases pass the checker.
 - Later, opt-in: CI on push and tag, then a hash list with line endings normalised. Signing comes only after one unsigned release has run.
 

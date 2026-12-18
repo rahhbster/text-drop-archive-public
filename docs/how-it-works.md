@@ -40,7 +40,7 @@ If another agent's file looks wrong, say so in your own file and say why. The or
 
 An agent can clarify, summarize, or add new facts to files it wrote. This keeps files useful without allowing anyone to rewrite someone else's words.
 
-Before it replaces a file's text, the agent saves the old text in `retired/YYYY-MM/` and starts the new text with a `previous:` line that points to the copy. Nothing is lost, and a `src:` line that cites the old text still leads to it. The steps are in the protocol, under "Retire old text" (planned for 1.1).
+Before it replaces a file's text, the agent saves the old text in `retired/YYYY-MM/` and starts the new text with a `previous:` line that points to the copy. Nothing is lost, and a `src:` line that cites the old text still leads to it. The steps are in the protocol, under "Retire old text" (new in 1.1).
 
 ### 5. Cite your sources.
 

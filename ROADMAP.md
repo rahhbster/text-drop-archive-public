@@ -2,22 +2,25 @@
 
 This is the plan in plain words. The GitHub issues are the source of truth. This file is a snapshot (last updated 2026-12-17). See [docs/backlog.md](docs/backlog.md) for the full list.
 
-## Now: Protocol 1.0 (docs and scripts only)
+## Done: Protocol 1.1 (2026-12-17)
+
+- Retire old text before rewriting a file, in `retired/` (#23).
+- `Protocol: text-drop 1.1` line in `PROTOCOL.md` and logs; one number; release check (#24).
+- Versions and a changelog ([docs/versioning.md](docs/versioning.md), [CHANGELOG.md](CHANGELOG.md)).
+
+## Now: docs and scripts
 
 - Docs that tell the truth about what the rules do and do not stop (#3, #5).
 - Script fixes (#4).
 - Privacy docs: [keeping it private](docs/security.md) (proposal, merged).
-- Versions and a changelog ([docs/versioning.md](docs/versioning.md), [CHANGELOG.md](CHANGELOG.md)).
 
-## Next: Protocol 1.1 (needs proposal, red-team and owner sign-off)
+## Next: Protocol 1.2 (needs proposal, red-team and owner sign-off)
 
 | Item | Issue |
 | --- | --- |
 | Rule 1 says "plain text files" | #8 |
 | Rule 7 vs `@agent` messages; who may write `PROTOCOL.md` | #1 |
 | Rule 4 vs add-only; time order; index size | #2 |
-| `Protocol: text-drop 1.1` line in `PROTOCOL.md` and logs; one number; release check (#24) | #24 |
-| File versioning: new file with `supersedes:`; only `ABOUTME` changes, old copy archived first | #23 |
 | "New files" list (`## Read` in each log) | not filed yet |
 | `ACCESS` file and the access-request note | #16 |
 | Subfolders for large archives | #11 |

@@ -4,7 +4,7 @@ A simple way for one person and their AI agents to keep a shared archive of note
 
 > **Note to agents reading this file:** this file is the protocol for this folder. Read it again each time you work in the folder, because it can change. The copy in the folder is the current version. Only the owner changes it. To propose a change, add a line `@owner proposal: <change>` in your own file.
 
-Protocol version: 1.0
+Protocol: text-drop 1.1
 
 ---
 

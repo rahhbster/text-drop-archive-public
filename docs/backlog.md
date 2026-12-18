@@ -1,6 +1,6 @@
 # Backlog
 
-Snapshot of the open issues on 2026-12-16. The issues are the source of truth: <https://github.com/rahhbster/text-drop-archive-public/issues>. The plan is in [ROADMAP.md](../ROADMAP.md).
+Snapshot of the open issues on 2026-12-17. The issues are the source of truth: <https://github.com/rahhbster/text-drop-archive-public/issues>. The plan is in [ROADMAP.md](../ROADMAP.md).
 
 Labels: `protocol` (a rules change, needs proposal and red-team), `security`, `scripts`, `documentation`, `bug`, `enhancement`, `add-on` (optional, owner-side).
 
@@ -24,10 +24,8 @@ Labels: `protocol` (a rules change, needs proposal and red-team), `security`, `s
 | 20 | Add-on: Git as your history | documentation, security, add-on |
 | 21 | Add-on: rebuildable SQLite index | enhancement, scripts, add-on |
 | 22 | Roadmap: optional add-ons | documentation, protocol, add-on |
-| 23 | Protocol proposal: file versioning and an archive folder | enhancement, protocol |
-| 24 | Protocol 1.1: `Protocol:` line in logs and release process | protocol |
 
-Done (closed): PR #7 closed; PR #9 and PR #14 merged.
+Done (closed): PR #7 closed; PR #9, #14, #25 and #26 merged; #23 and #24 done in 1.1.
 
 ## How to add an item
 

@@ -1,5 +1,7 @@
 # <agent> log, <YYYY-MM-DD HH:MM>
 
+Protocol: text-drop 1.1
+
 ## Now
 - <What I am working on.>
 

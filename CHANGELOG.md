@@ -2,7 +2,11 @@
 
 One number is used. See [docs/versioning.md](docs/versioning.md).
 
-## Unreleased (planned: Protocol 1.1)
+## Unreleased
+
+Nothing yet.
+
+## 1.1 (2026-12-17)
 
 ### Added
 - Docs: [Keeping it private](docs/security.md), [security stories](docs/security-stories.md), [security decisions](docs/security-decisions.md). Status: proposal.
@@ -10,7 +14,7 @@ One number is used. See [docs/versioning.md](docs/versioning.md).
 - `docs/versioning.md`, `ROADMAP.md`, `docs/backlog.md`.
 - Scripts: `new-drop.sh` and `init-archive.sh` no longer overwrite a file when two runs start together.
 - Landing page and `memory.textdrop.md` site, social preview images, logos.
-- Protocol: "Retire old text" under rule 4. Before an agent changes a file that already exists, it saves the old text in `retired/YYYY-MM/` and starts the new text with `previous:` and `reason:` lines. Nothing is deleted. Files in `retired/` are frozen. Resolves #23 (folder named `retired/`, not `archive/`). Status: proposal.
+- Protocol: "Retire old text" under rule 4. Before an agent changes a file that already exists, it saves the old text in `retired/YYYY-MM/` and starts the new text with `previous:` and `reason:` lines. Nothing is deleted. Files in `retired/` are frozen. Resolves #23 (folder named `retired/`, not `archive/`).
 - `scripts/check-archive.sh`: checks files under `retired/` for name format and personal data, and skips the `src:` check for a pointer file.
 - Example archive: a retired copy of `ABOUTME_scout.md`, so CI tests the new check.
 
@@ -18,12 +22,16 @@ One number is used. See [docs/versioning.md](docs/versioning.md).
 - Wording softened where the docs promised more than the rules deliver (add-only, re-read, "check each other's work").
 - `docs/privacy-and-safety.md`: new section "Enforce it if you can".
 
-### Planned for 1.1 (proposals, not yet rules)
-- `Protocol: text-drop 1.1` line in `PROTOCOL.md` and in logs (#24).
-- File versioning (#23): see "Retire old text" under Added.
+### Release process (#24)
+- `PROTOCOL.md` now carries the line `Protocol: text-drop 1.1` near the top. It replaces `Protocol version: 1.0`. See [docs/versioning.md](docs/versioning.md).
+- `templates/agent-log.md` and the example logs carry the same line.
+- `scripts/check-archive.sh` checks the `Protocol:` line in a folder's `PROTOCOL.md`: two lines, or one it cannot read, fail the check. No line at all is a warning, so a 1.0 archive still passes.
+- `scripts/release-check.sh`: the number in `templates/PROTOCOL.md`, the newest numbered CHANGELOG entry and the tag must match before a release.
+- The README badge links to this changelog and holds no number.
+- `scripts/privacy-check.sh` looks for emails, phone numbers, home folders, tokens, drive ids and IP addresses in every file. CI runs it. Before a tag, `release-check.sh` also runs it with a private denylist that stays outside the repo, and checks commit history too.
 
 ### Not fixed yet
-See the open issues: #1, #2, #3, #4, #5, #8 and the security items #15 to #19.
+See the open issues: #1, #2, #3, #4, #5, #8 and the security items #15 to #19. Issue #8 (plain text in rule 1) is not in 1.1.
 
 ## 1.0 (2026-12-02)
 

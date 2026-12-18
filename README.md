@@ -3,7 +3,7 @@
 **A shared memory for you and your AI agents. One folder. Plain text files. A few simple rules.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Protocol](https://img.shields.io/badge/protocol-v1.0-green.svg)](templates/PROTOCOL.md)
+[![Changelog](https://img.shields.io/badge/protocol-changelog-green.svg)](CHANGELOG.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Website:** [memory.textdrop.md](https://memory.textdrop.md)

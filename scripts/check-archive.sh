@@ -9,6 +9,8 @@
 #   3. No email addresses or phone numbers appear in any file.
 #   4. Files under retired/YYYY-MM/ are named <name>_YYYYMMDD[_N].md|.txt
 #      and pass check 3 too.
+#   5. PROTOCOL.md has one readable 'Protocol: <name> <MAJOR.MINOR>' line
+#      in its first 10 lines (docs/versioning.md). No line is a warning.
 #
 # Exits 1 if any check fails. This is a helper, not a guarantee:
 # it catches common slips, and you still need to read your files.
@@ -102,6 +104,23 @@ for path in "$folder"/retired/*/*; do
     check_pii "$label" "$path"
   fi
 done
+
+# 5. The Protocol: line (docs/versioning.md)
+proto="$folder/PROTOCOL.md"
+if [ -f "$proto" ]; then
+  top="$(head -n 10 "$proto" | tr -d '\r')"
+  any=$(grep -c '^Protocol:' <<< "$top" || true)
+  good=$(grep -Ec '^Protocol: [a-z0-9][a-z0-9-]* [0-9]+\.[0-9]+ *$' <<< "$top" || true)
+  if [ "$any" -eq 0 ]; then
+    echo "WARN   PROTOCOL.md has no 'Protocol: <name> <MAJOR.MINOR>' line in its first 10 lines (see docs/versioning.md)"
+  elif [ "$any" -gt 1 ]; then
+    echo "PROTO  PROTOCOL.md has more than one 'Protocol:' line in its first 10 lines"
+    fail=1
+  elif [ "$good" -ne 1 ]; then
+    echo "PROTO  PROTOCOL.md has a 'Protocol:' line that does not read as 'Protocol: <name> <MAJOR.MINOR>'"
+    fail=1
+  fi
+fi
 
 if [ "$count" -eq 0 ]; then
   echo "No files found in $folder"
