@@ -117,7 +117,7 @@ expect "init refuses a room that is a link" 1 "is a link"
 if [ -e "$HOME/other$n/PRIVATE-PROTOCOL.md" ]; then bad "init does not write through a link"; else ok; fi
 
 mkdir -p "$HOME/cd1/private-drops" "$HOME/cd2"
-run env CDPATH="$HOME/cd1" bash -c 'cd "$1" && "$2" private-drops ledger' _ "$HOME/cd2" "$here/init-private-drops.sh"
+out="$(cd "$HOME/cd2" && CDPATH="$HOME/cd1" "$here/init-private-drops.sh" private-drops ledger 2>&1)"; code=$?
 expect "init ignores CDPATH" 0
 if [ -d "$HOME/cd2/private-drops/ledger" ]; then ok; else bad "init uses the folder you are in"; fi
 
