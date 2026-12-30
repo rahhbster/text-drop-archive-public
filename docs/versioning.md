@@ -27,6 +27,10 @@ Protocol: text-drop 1.1
 - Higher MAJOR than you know: stop and tell the owner. Higher MINOR: go on with the rules you know. Tell the owner you may miss some.
 - Ignore a trailing space or a carriage return at the end of the line.
 
+## Add-ons
+
+An add-on with its own folder has its own rule file, name and number. [Private drops](private-drops.md) uses `Protocol: private-drop 1.0` in `PRIVATE-PROTOCOL.md`. An add-on's number never changes the `text-drop` number or a release tag. Its changes go in the same changelog.
+
 ## Releases
 
 - One tag `vMAJOR.MINOR` for each release (for example `v1.1`), with a GitHub release. The notes are copied from [CHANGELOG.md](../CHANGELOG.md). Nothing else holds release notes. `PROTOCOL.md` holds none.

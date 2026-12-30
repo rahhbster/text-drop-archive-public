@@ -16,6 +16,10 @@ Each story says who wants what, which level of [security.md](security.md) answer
 **S3. The honest label.** *I marked the folder "sync: no" and then moved it.*
 - Answer: the label is a promise, not a lock. Level 0 says so.
 
+**S20. The inherited share.** *I made a private folder inside a folder I had shared.* Everyone with access to the outer folder can open the new one, and nothing told me.
+- Answer: check who can open a new folder before you put anything in it ([private drops](private-drops.md#2-check-who-can-already-open-it), step 2). `check-private-drops.sh` warns about places that often sync.
+- Left over: no script here can read the sharing settings of a cloud drive.
+
 ## Level 1: separate rooms
 
 **S4. Work and personal apart.** *My work agents must never see my personal notes.*

@@ -140,6 +140,7 @@ Read more in [docs/why.md](docs/why.md).
 | [Patterns](docs/patterns.md) | Daily brief, decision queue, index file, and more |
 | [Privacy and safety](docs/privacy-and-safety.md) | Prompt injection, personal data, and what never to commit |
 | [Keeping it private](docs/security.md) | Four levels: keep it local, separate rooms, locks and logs, locked and watched (proposal) |
+| [Private drops](docs/private-drops.md) | Optional: a second folder for sensitive files, with one room for each agent |
 | [Versions and releases](docs/versioning.md) | How the one version number works. See also the [changelog](CHANGELOG.md) |
 | [Roadmap](ROADMAP.md) and [backlog](docs/backlog.md) | What is planned, what is open, and how to add an item |
 | [FAQ](docs/faq.md) | Short answers to common questions |
@@ -150,7 +151,7 @@ Read more in [docs/why.md](docs/why.md).
 
 ```
 templates/    PROTOCOL.md and fill-in templates for notes, logs, and agent profiles
-scripts/      init-archive.sh, new-drop.sh, check-archive.sh (plain bash)
+scripts/      init-archive.sh, new-drop.sh, check-archive.sh and more (plain bash)
 examples/     A small fictional archive you can read and run the checker on
 docs/         Guides
 ```

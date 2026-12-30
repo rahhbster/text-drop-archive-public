@@ -44,6 +44,10 @@ Tell the agent directly in its own interface. The protocol also says: if it cann
 
 Plain text is small. Thousands of files are fine on disk. Agents may struggle to read that many, so keep an index and let agents search it first. See [patterns](patterns.md) and [sync and connectors](sync-and-connectors.md).
 
+## Where do I put files with private details?
+
+Not in text drops (rule 8). Keep them where only you look, or use [private drops](private-drops.md): an optional second folder with a separate room for each agent.
+
 ## Can I use more than one archive?
 
 Yes. Many people keep one for work and one for personal projects. Give each agent only the archive it needs.

@@ -45,6 +45,7 @@ Operating system permissions and accounts, encrypted volumes and `age`, snapshot
 5. Forged author names.
 6. Encryption at rest when the model reads the plaintext.
 7. Delete-on-stray when the cloud copy and backups remain.
+8. A folder named "secure" or "private" that was made inside a synced or shared folder. It takes on that folder's sharing.
 
 ## Open work
 

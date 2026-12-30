@@ -4,7 +4,10 @@ One number is used. See [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 
-Nothing yet.
+### Added
+- Private drops, an optional add-on: a second folder for sensitive files, with one room for each agent or project. Guide: [docs/private-drops.md](docs/private-drops.md). Rules: `templates/PRIVATE-PROTOCOL.md` (`private-drop 1.0`). The base protocol and its nine rules do not change.
+- `scripts/init-private-drops.sh` makes the folder and its rooms. `scripts/check-private-drops.sh` checks the place, the permissions, the names, and text that looks like a password. `scripts/test-private-drops.sh` tests both, and CI runs it.
+- `docs/security-stories.md` and `docs/security-decisions.md`: a new folder takes on the sharing of the folder it is made in.
 
 ## 1.1 (2026-12-17)
 

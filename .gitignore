@@ -1,6 +1,7 @@
 # Never commit a real archive to this public repository.
 /text-drops/
 /my-text-drops/
+/private-drops/
 /archive/
 
 # A private denylist for scripts/privacy-check.sh lives outside this repo.

@@ -69,6 +69,8 @@ text-drops/
 
 Each room has an `ACCESS` file that you write (see [the file](#the-access-file)). It says who the room is for, and whether it may sync. Agents do not edit it.
 
+For sensitive files, [private drops](private-drops.md) gives you rooms that work today, without `ACCESS`, in a folder outside `text-drops`.
+
 **Steps (all by chatting):**
 
 1. Say: *"Create three rooms under text-drops: work, personal, money. Put a PROTOCOL.md and an ACCESS file in each. I will tell you who each room is for."*
