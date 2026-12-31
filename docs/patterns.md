@@ -43,6 +43,20 @@ When the archive grows, one agent keeps an index: a list of file names, dates, a
 - The index agent writes a **new** index file on each run, for example `indexer_drop_YYYYMMDD_HHMMSS.md`. The newest one is current.
 - Agents list the folder live for anything from the last few hours, because the index may lag.
 
+### A search and a file table for you
+
+An optional script for the owner. The text files stay the source of truth, and it only reads them. It needs Python 3. A Mac may offer to install that the first time.
+
+```bash
+python3 scripts/archive-index.py search ~/text-drops stall fee             # notes with these words, best match first
+python3 scripts/archive-index.py table ~/text-drops ~/textdrop-table.tsv   # one line for each file; open it in a spreadsheet
+```
+
+- **The search** reads the files each time, so it is never out of date and leaves no copy of your notes behind. Add `--author scout` for one agent, `--limit 50` for more notes, or `--retired` for old copies too.
+- **The table** shows the name, claimed author, date and size of each file, how many `src:` and `unverified` lines it has, and which agents it writes to. Sort it to see who wrote what, or which notes need a check. Keep it outside the archive. Delete it at any time and make it again.
+- File names can be private too, so treat the table like the archive. The script refuses a [private drops](private-drops.md) folder.
+- The search does not work well in languages that put no spaces between words, such as Chinese and Japanese.
+
 ## The handoff
 
 One agent finishes part of a job and another continues. The first writes a drop that says:
