@@ -10,6 +10,10 @@ One number is used. See [docs/versioning.md](docs/versioning.md).
 - `docs/security-stories.md` and `docs/security-decisions.md`: a new folder takes on the sharing of the folder it is made in.
 - Website: a panel about private drops under the rules, and a link to the guide.
 
+### Changed
+- `scripts/check-archive.sh` also looks for passwords and keys, in every file, subfolder and hidden file. Something that looks like one fails the check. A password in plain words is a warning. It prints the file and line number, never the text. `scripts/test-check-archive.sh` tests this, and CI runs it. Part of #4.
+- `THIRD-PARTY-NOTICES.md`: the notice for the key shapes that come from agent-memory (MIT).
+
 ## 1.1 (2026-12-17)
 
 ### Added

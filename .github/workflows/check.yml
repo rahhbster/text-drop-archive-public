@@ -14,6 +14,9 @@ jobs:
       - name: Example archive follows the protocol
         run: bash scripts/check-archive.sh examples/text-drops
 
+      - name: Password and key check
+        run: bash scripts/test-check-archive.sh
+
       - name: Example protocol matches the template
         run: diff templates/PROTOCOL.md examples/text-drops/PROTOCOL.md
 

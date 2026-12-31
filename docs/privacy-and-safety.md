@@ -25,8 +25,8 @@ How:
 
 - Use names or roles instead of contact details ("the designer", "the market organizer").
 - Keep contact details in your contacts app, which is built for them.
-- Run `scripts/check-archive.sh` on your archive. It flags text that looks like an email address or a phone number.
-- Never put passwords, API keys, or recovery codes in the folder.
+- Run `scripts/check-archive.sh` on your archive. It flags text that looks like an email address, a phone number, a password or a key.
+- Never put passwords, API keys, or recovery codes in the folder. If one gets in, **change it first**. Every agent that read the file, and every synced copy and backup, may still have it. Then the owner takes it out of the file.
 - If an agent needs files with private details to do its work, give it a room in [private drops](private-drops.md) instead.
 
 If something sensitive does get into the archive, the owner removes it by hand. The add-only rule is for agents. It does not stop you from deleting a file that should never have been written. (You may also need to remove it from backups and from the synced copies.)
