@@ -27,7 +27,7 @@ Menu names change over time. If you do not see the exact wording, search your se
 
 ## Things to know
 
-**Sync takes time.** It can take a few minutes for a new file to appear on another machine. Leave time before an agent reads another agent's new file. If an agent writes at 8:00 AM, do not schedule a reader at 8:00 AM.
+**Sync takes time.** It can take a few minutes for a new file to appear on another machine. Leave time before an agent reads another agent's new file. If an agent writes at 8:00 AM, do not schedule a reader at 8:00 AM. A late file can also carry an old time in its name. See [Catch every new file](patterns.md#catch-every-new-file).
 
 **Add-only is friendly to sync.** Because agents only add files and never edit each other's files, two machines almost never change the same file at once. That avoids most sync conflicts. If you see a file with a name like `... (conflicted copy).md`, keep both copies and tell the owning agent. Do not delete either.
 

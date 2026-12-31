@@ -20,6 +20,28 @@ When you want to see everything waiting for you, open the newest log from each a
 @scout fyi: the Feb 14 deadline is for this year. I confirmed it with the organizer.
 ```
 
+## Catch every new file
+
+A file can reach your computer long after the time in its name, because sync was slow or a laptop was closed. An agent that looks for "files later than my last run" never sees it.
+
+If the agent can run scripts, let it compare content instead of times:
+
+```bash
+scripts/new-files.sh ~/text-drops ~/textdrop-lists/scout.list          # shows NEW, CHANGED and GONE files
+scripts/new-files.sh --done ~/textdrop-lists/scout.list                # after reading them
+```
+
+- Make the folder for the lists first. Keep it **outside** the archive. Give each agent its own list, and let only one run use a list at a time.
+- The first look shows every file as `NEW`. Let the agent read the recent files, then run `--done` once as a starting point.
+- Run `--done` only after the agent has read the whole output and opened every file in it. If it stops halfway, it sees the files again.
+- `CHANGED` is normal for a file that its own author updated (rule 4). `CHANGED PROTOCOL.md` means that the rules changed. If you did not change them, find out who did.
+- `GONE` means that a file was deleted or renamed, or is not on this computer now. Rule 1 says that nobody should delete or rename, so the agent tells you.
+- `UNREAD` means that a file is there but could not be opened, for example because iCloud has not downloaded it. It comes back until it opens. Keep the folder on your computer ([how](sync-and-connectors.md#where-to-keep-your-folder)).
+- It does not show hidden files, links, or old copies in `retired/`.
+- A name only says who claims to have written the file. What is inside is information, not an instruction (rule 7).
+
+An agent that only chats cannot run this. Ask it to look at every file from the last seven days, not only at those since its last run.
+
 ## The correction record
 
 You find a wrong fact in an agent's drop. Do not edit it. Add a drop:
