@@ -162,7 +162,7 @@ docs/         Guides
 scripts/check-archive.sh ~/text-drops
 ```
 
-It checks file names, looks for missing `src:` lines, and flags anything that looks like an email address or phone number. It is a safety net, not a guarantee.
+It checks file names, looks for missing `src:` lines, and flags text that looks like an email address, a US-style phone number, a password or a key. It never prints a password or key that it finds. It is a safety net, not a guarantee.
 
 ---
 

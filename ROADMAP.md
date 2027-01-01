@@ -28,7 +28,7 @@ This is the plan in plain words. The GitHub issues are the source of truth. This
 
 ## Tools and docs
 
-- `check-archive.sh` hardening (#4), a check that owner rights cannot be removed (#18).
+- `check-archive.sh` hardening (#4; the password and key check is done, unreleased), a check that owner rights cannot be removed (#18).
 - `audit.sh` owner-side check (#17).
 - PowerShell scripts (#10).
 - Keep-it-local text in README and install.md (#19).
