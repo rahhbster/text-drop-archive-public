@@ -40,7 +40,7 @@ Each add-on is optional and runs on the owner's side. A chat-only user loses not
 
 - Private drops: a separate folder for sensitive files, with one room for each agent ([guide](docs/private-drops.md)). Unreleased.
 - Git as your history (#20): a repo kept outside the room, `history-check.sh`, `restore.sh`. A promise, not a lock.
-- A rebuildable index (#21): a flat `INDEX.tsv` first, SQLite optional.
+- A rebuildable index (#21): a search that builds its SQLite table in memory, and a flat file table ([guide](docs/patterns.md#a-search-and-a-file-table-for-you)). Unreleased.
 - Level 3 guide: separate accounts, off-machine log head, signed approvals.
 
 ## Rules for this roadmap

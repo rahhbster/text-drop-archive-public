@@ -20,6 +20,9 @@ jobs:
       - name: Private drops scripts
         run: bash scripts/test-private-drops.sh
 
+      - name: Search and file table
+        run: bash scripts/test-index.sh
+
       - name: No private data (general patterns)
         run: bash scripts/privacy-check.sh
 
