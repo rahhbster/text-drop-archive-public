@@ -17,6 +17,9 @@ jobs:
       - name: Example protocol matches the template
         run: diff templates/PROTOCOL.md examples/text-drops/PROTOCOL.md
 
+      - name: New files script
+        run: bash scripts/test-new-files.sh
+
       - name: Private drops scripts
         run: bash scripts/test-private-drops.sh
 

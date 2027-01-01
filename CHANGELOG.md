@@ -5,6 +5,7 @@ One number is used. See [docs/versioning.md](docs/versioning.md).
 ## Unreleased
 
 ### Added
+- `scripts/new-files.sh`, optional: shows an agent which files are new, changed or gone since it last read the archive. It compares names and content, not times, so it also finds a file that synced late. The list it keeps stays outside the archive. The protocol does not change. `scripts/test-new-files.sh` tests it, and CI runs it.
 - Private drops, an optional add-on: a second folder for sensitive files, with one room for each agent or project. Guide: [docs/private-drops.md](docs/private-drops.md). Rules: `templates/PRIVATE-PROTOCOL.md` (`private-drop 1.0`). The base protocol and its nine rules do not change.
 - `scripts/init-private-drops.sh` makes the folder and its rooms. `scripts/check-private-drops.sh` checks the place, the permissions, the names, and text that looks like a password. `scripts/test-private-drops.sh` tests both, and CI runs it.
 - `docs/security-stories.md` and `docs/security-decisions.md`: a new folder takes on the sharing of the folder it is made in.
